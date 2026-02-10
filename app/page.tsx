@@ -5,7 +5,6 @@ import { PieChart } from "@/components/charts/PieChart";
 import { LineChart } from "@/components/charts/LineChart";
 import { Package, Utensils, ShoppingCart, FileText } from "lucide-react";
 import { Product, Cart, Post } from "@/types";
-import { ScatterChart } from "@/components/charts/Scatter";
 
 export const revalidate = 60;
 
