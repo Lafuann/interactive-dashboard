@@ -1,19 +1,19 @@
 "use client";
 
-import { ReactNode, useState } from "react";
-import { Sidebar } from "./Sidebar";
-import { Header } from "./Header";
+import { useState } from "react";
+import { Sidebar } from "@/components/layout/Sidebar";
+import { Header } from "@/components/layout/Header";
+import GlobalSnackbar from "../ui/GlobalSnackbar";
+import CheckoutModal from "../cart/CheckoutModal";
 
-interface DashboardLayoutProps {
-  children: ReactNode;
-}
-
-export function DashboardLayout({ children }: DashboardLayoutProps) {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false); // Mobile
-  const [isCollapsed, setIsCollapsed] = useState(false); // Desktop
+export function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
     <div className="flex h-screen bg-gray-100">
+      <GlobalSnackbar />
+      <CheckoutModal />
       {isSidebarOpen && (
         <div
           className="fixed inset-0 z-20 bg-black/50 lg:hidden"

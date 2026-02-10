@@ -9,7 +9,9 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "cdn.dummyjson.com",
       },
+
     ],
+    domains: ["dummyjson.com"],
   },
 };
 

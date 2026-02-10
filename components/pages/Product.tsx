@@ -4,7 +4,10 @@ import Image from "next/image";
 import { Pagination } from "../ui/Pagination";
 import { SearchInput } from "../ui/SearchInput";
 import { Product } from "@/types";
-import { Star } from "lucide-react";
+import { Star, ShoppingCart } from "lucide-react";
+import { useState } from "react";
+import { useAppDispatch } from "@/store/hooks";
+import { addOrUpdateTempCartItem } from "@/store/features/cartSlice";
 
 export default function ProductPage({
   data,
@@ -27,6 +30,9 @@ export default function ProductPage({
   onSortChange: (sortBy: string, order: "asc" | "desc") => void;
   onReset: () => void;
 }) {
+  const dispatch = useAppDispatch();
+  const [quantities, setQuantities] = useState<Record<number, number>>({});
+
   const handleReset = () => {
     onReset();
   };
@@ -40,6 +46,27 @@ export default function ProductPage({
       const [newSortBy, newOrder] = value.split("-");
       onSortChange(newSortBy, newOrder as "asc" | "desc");
     }
+  };
+
+  const handleQuantityChange = (id: number, val: string) => {
+    const qty = parseInt(val);
+    if (qty >= 1) {
+      setQuantities((prev) => ({ ...prev, [id]: qty }));
+    }
+  };
+
+  const handleAddToCart = (product: Product) => {
+    const quantity = quantities[product.id] || 1;
+
+    dispatch(
+      addOrUpdateTempCartItem({
+        id: product.id,
+        title: product.title,
+        price: product.price,
+        quantity,
+        thumbnail: product.thumbnail,
+      })
+    );
   };
 
   const currentSort = sortBy && order ? `${sortBy}-${order}` : "default";
@@ -106,7 +133,7 @@ export default function ProductPage({
                 scope="col"
                 className="px-6 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase"
               >
-                Stock
+                Action
               </th>
             </tr>
           </thead>
@@ -145,7 +172,22 @@ export default function ProductPage({
                   </div>
                 </td>
                 <td className="px-6 py-4 text-sm whitespace-nowrap text-gray-500">
-                  {product.stock}
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="number"
+                      min="1"
+                      className="w-16 rounded border border-gray-300 px-2 py-1 text-sm"
+                      value={quantities[product.id] || 1}
+                      onChange={(e) => handleQuantityChange(product.id, e.target.value)}
+                    />
+                    <button
+                      onClick={() => handleAddToCart(product)}
+                      className="rounded bg-blue-600 p-1.5 text-white hover:bg-blue-700"
+                      title="Add to Cart"
+                    >
+                      <ShoppingCart className="h-4 w-4" />
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}
@@ -153,10 +195,10 @@ export default function ProductPage({
         </table>
       </div>
 
-      <Pagination 
-        totalItems={data?.total || 0} 
-        itemsPerPage={limit} 
-        currentPage={page} 
+      <Pagination
+        totalItems={data?.total || 0}
+        itemsPerPage={limit}
+        currentPage={page}
         onPageChange={onPageChange}
       />
     </div>
