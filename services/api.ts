@@ -4,7 +4,6 @@ import {
   RecipeResponse,
   CartResponse,
   PostResponse,
-  Product
 } from '../types';
 
 const api = axios.create({
@@ -37,9 +36,6 @@ export const searchProducts = async (
 ) => {
   let url = `/products/search?q=${ query }&limit=${ limit }&skip=${ skip }`;
   if (sortBy && order) {
-    // Note: DummyJSON search endpoint might not support sorting, but we send it just in case 
-    // or if they implement it later. If not supported, it will just be ignored by the API.
-    // Some mock APIs support &sortBy=title&order=asc even on search.
     url += `&sortBy=${ sortBy }&order=${ order }`;
   }
   const response = await api.get<ProductResponse>(url);
@@ -88,7 +84,6 @@ export const fetchAllDashboardData = async () => {
 };
 
 export const fetchAllProducts = async () => {
-  // Fetch a larger set for charts/analytics if needed, generic 100
   const response = await api.get<ProductResponse>('/products?limit=100');
   return response.data;
 }

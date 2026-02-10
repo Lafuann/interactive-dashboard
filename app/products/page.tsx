@@ -41,7 +41,7 @@ function ProductsContent() {
       onSortChange={(sort, ord) => {
         setSortBy(sort);
         setOrder(ord);
-        setPage(1); // Reset to page 1 on sort change
+        setPage(1);
       }}
       onReset={() => {
         setKeyword("");

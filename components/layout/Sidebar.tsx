@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, ShoppingCart, Utensils, Package, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  LayoutDashboard,
+  ShoppingCart,
+  Utensils,
+  Package,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { cn } from "@/utils/cn";
 
 const navigation = [
@@ -10,7 +17,6 @@ const navigation = [
   { name: "Products", href: "/products", icon: Package },
   { name: "Recipes", href: "/recipes", icon: Utensils },
   { name: "Carts", href: "/carts", icon: ShoppingCart },
-  // { name: "Posts", href: "/posts", icon: FileText },
 ];
 
 export function Sidebar({
@@ -37,26 +43,32 @@ export function Sidebar({
         )}
       >
         <div className="flex h-16 items-center justify-between border-b border-white px-4">
-          <h1 className={cn("text-accent overflow-hidden text-xl font-bold transition-all duration-300", isCollapsed ? "lg:w-0 lg:opacity-0" : "lg:w-auto lg:opacity-100")}>
+          <h1
+            className={cn(
+              "text-accent overflow-hidden text-xl font-bold transition-all duration-300",
+              isCollapsed ? "lg:w-0 lg:opacity-0" : "lg:w-auto lg:opacity-100"
+            )}
+          >
             AdminPanel
           </h1>
           {/* Mobile Close Button */}
-          <button
-             onClick={toggleSidebar}
-             className="block text-white lg:hidden"
-          >
+          <button onClick={toggleSidebar} className="block text-white lg:hidden">
             <ChevronLeft className="h-6 w-6" />
           </button>
-          
-           {/* Desktop Collapse Button */}
-           <button
+
+          {/* Desktop Collapse Button */}
+          <button
             onClick={toggleCollapse}
             className={cn(
-              "hidden text-accent hover:text-white lg:block",
+              "text-accent hidden hover:text-white lg:block",
               isCollapsed ? "mx-auto" : ""
             )}
           >
-            {isCollapsed ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
+            {isCollapsed ? (
+              <ChevronRight className="h-5 w-5" />
+            ) : (
+              <ChevronLeft className="h-5 w-5" />
+            )}
           </button>
         </div>
 
@@ -72,7 +84,7 @@ export function Sidebar({
                   isActive
                     ? "bg-accent text-black"
                     : "text-white hover:bg-slate-800/70 hover:text-white",
-                   isCollapsed ? "lg:justify-center" : ""
+                  isCollapsed ? "lg:justify-center" : ""
                 )}
                 title={isCollapsed ? item.name : undefined}
               >
@@ -84,7 +96,14 @@ export function Sidebar({
                     isCollapsed ? "lg:mr-0" : ""
                   )}
                 />
-                <span className={cn("truncate transition-all duration-300", isCollapsed ? "lg:w-0 lg:opacity-0" : "lg:w-auto lg:opacity-100")}>{item.name}</span>
+                <span
+                  className={cn(
+                    "truncate transition-all duration-300",
+                    isCollapsed ? "lg:w-0 lg:opacity-0" : "lg:w-auto lg:opacity-100"
+                  )}
+                >
+                  {item.name}
+                </span>
               </Link>
             );
           })}

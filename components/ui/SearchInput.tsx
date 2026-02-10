@@ -16,10 +16,6 @@ export function SearchInput({
   const pathname = usePathname();
   const router = useRouter();
 
-  // If onSearch is provided, we use local state control.
-  // Otherwise we fall back to URL params (for backward compatibility if needed, though we are refactoring away).
-  // Ideally we should fully switch, but let's keep it robust.
-
   const [term, setTerm] = useState(() => {
     if (onSearch) return "";
     return searchParams.get("q") || "";
@@ -32,10 +28,8 @@ export function SearchInput({
       return;
     }
 
-    // Legacy URL behavior (fallback)
     const currentQ = searchParams.get("q") || "";
 
-    // Prevent pushing stale debounced value to URL if term has recently changed (e.g. via Reset)
     if (term !== debouncedTerm) return;
 
     if (debouncedTerm === currentQ) return;

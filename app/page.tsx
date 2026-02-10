@@ -42,27 +42,6 @@ export default async function DashboardPage() {
     ],
   };
 
-  // const cartTotalData = carts.carts.map((cart: Cart) => cart.total);
-  // const cartLabels = carts.carts.map((cart: Cart) => `Cart #${cart.id}`);
-
-  // const cartChartData = {
-  //   labels: cartLabels,
-  //   datasets: [
-  //     {
-  //       label: "Cart Totals",
-  //       data: cartTotalData,
-  //       backgroundColor: [
-  //         "rgba(255, 99, 132, 0.5)",
-  //         "rgba(54, 162, 235, 0.5)",
-  //         "rgba(255, 206, 86, 0.5)",
-  //         "rgba(75, 192, 192, 0.5)",
-  //         "rgba(153, 102, 255, 0.5)",
-  //       ],
-  //       borderWidth: 1,
-  //     },
-  //   ],
-  // };
-
   const cartLabels = carts.carts.map((cart: Cart) => `User ${cart.userId}`);
 
   const cartTotalVsDiscountedData = {
@@ -143,7 +122,6 @@ export default async function DashboardPage() {
         </div>
         <div className="border-accent h-max rounded-xl border bg-white p-6 shadow-sm">
           <h3 className="mb-4 text-lg font-semibold text-gray-900">Cart Values Distribution</h3>
-          {/* <PieChart data={cartChartData} /> */}
           <BarChart data={cartTotalVsDiscountedData} />
         </div>
         <div className="border-accent col-span-1 rounded-xl border bg-white p-6 shadow-sm lg:col-span-2">

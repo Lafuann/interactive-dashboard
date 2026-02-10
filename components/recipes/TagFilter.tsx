@@ -2,15 +2,20 @@
 
 import { cn } from "@/utils/cn";
 
-export function TagFilter({ tags, selectedTag, onSelectTag }: { tags: string[]; selectedTag?: string; onSelectTag: (tag: string) => void }) {
-  // const router = useRouter();
-  // const searchParams = useSearchParams();
-
+export function TagFilter({
+  tags,
+  selectedTag,
+  onSelectTag,
+}: {
+  tags: string[];
+  selectedTag?: string;
+  onSelectTag: (tag: string) => void;
+}) {
   const handleTagClick = (tag: string) => {
     if (selectedTag === tag) {
-        onSelectTag("");
+      onSelectTag("");
     } else {
-        onSelectTag(tag);
+      onSelectTag(tag);
     }
   };
 
