@@ -58,3 +58,9 @@ http://localhost:3000
 
 4. Lucide React
    Digunakan sebagai library icon berbasis React untuk mempercantik tampilan dashboard dengan icon yang ringan, konsisten, dan mudah dikustomisasi.
+
+5. Login
+   Sistem autentikasi untuk mengakses seluruh halaman dashboard dengan validasi user dan proteksi route.
+
+6. Redux Toolkit
+   Digunakan sebagai state management untuk mengelola data global seperti autentikasi dan state aplikasi secara terpusat.
